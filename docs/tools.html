@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161718">
+<title>Инструменты для Minecraft — сервер «Настроение»</title>
+<meta name="description" content="Браузерные утилиты для Minecraft: цветовые коды, конструктор баннеров, буквы на флагах, координаты Незера и чанков, зелья, наковальня, опыт, красители, блоки, пиксель-арт, схематики и генератор команд /give.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/tools.css?v=1">
+</head>
+<body data-page="tools">
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Настроение</a>
+        <nav class="nav" aria-label="Разделы">
+      <a href="plans.html">Тарифы</a>
+      <a href="coins.html">Монеты</a>
+      <a href="tools.html" aria-current="page">Инструменты</a>
+      <a href="rules.html">Правила</a>
+      <a href="support.html">Поддержка</a>
+      <a href="account.html">Аккаунт</a>
+    </nav>
+    <div class="head-act" id="headerSlot">
+      <a class="btn btn-sm" href="account.html">Войти</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap page-head tool-page-head">
+    <p class="kicker">Minecraft · Paper 1.21.11 · без установки</p>
+    <h1>Инструменты</h1>
+    <p class="lead">Пятнадцать браузерных утилит для игры и настройки сервера. Всё считается на вашем устройстве: файлы никуда не отправляются, аккаунт не нужен.</p>
+    <div class="facts">
+      <div><span class="k">Инструментов</span><b>15</b></div>
+      <div><span class="k">Работает</span><b>офлайн</b></div>
+      <div><span class="k">Версия игры</span><b>1.21.x</b></div>
+      <div><span class="k">Формат вывода</span><b>команды · файлы</b></div>
+    </div>
+  </div>
+
+  <section id="tools" style="border-top:0;padding-top:28px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-num">01</span><h2>Что здесь есть</h2></div>
+        <p class="sec-note">Выберите нужный инструмент — страница прокрутится к нему.</p>
+      </div>
+      <div class="tools-grid">
+        <a class="tool-card" href="#t-colors"><span class="tool-no">01</span><h3>Цветовые коды</h3><p>Предпросмотр, §- и &amp;-коды, MiniMessage и JSON для /tellraw.</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-banner"><span class="tool-no">02</span><h3>Конструктор баннеров</h3><p>Полотно, узоры и красители слоями. Команды /give и /setblock, режим щита.</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-letters"><span class="tool-no">03</span><h3>Буквы на баннерах</h3><p>Слово флагами: латиница, цифры и кириллица. Смета и команды на весь ряд.</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-nether"><span class="tool-no">04</span><h3>Координаты Незера</h3><p>Пересчёт 8:1 между Обычным миром и Незером, проверка порталов.</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-potions"><span class="tool-no">05</span><h3>Калькулятор зелий</h3><p>Рецепт по шагам, усиление, продление, смета ингредиентов и топлива.</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-chunks"><span class="tool-no">06</span><h3>Координаты и чанки</h3><p>Номер чанка, локальные координаты, регион и расстояние до точки.</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-anvil"><span class="tool-no">07</span><h3>Порядок зачарований</h3><p>Штраф за повторную работу и порядок книг, чтобы не упираться в «Слишком дорого».</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-xp"><span class="tool-no">08</span><h3>Калькулятор опыта</h3><p>Очки опыта между любыми уровнями, таблица уровней и стоимость книг.</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-stronghold"><span class="tool-no">09</span><h3>Поиск крепости</h3><p>Координаты по двум броскам ока Эндера: пересечение направлений.</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-dyes"><span class="tool-no">10</span><h3>Красители</h3><p>Все 16 цветов: из чего делаются, как смешиваются, что ими красят.</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-blocks"><span class="tool-no">11</span><h3>Калькулятор блоков</h3><p>Стена, площадка или коробка: блоки, стаки, шалкеры, топливо.</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-pixel"><span class="tool-no">12</span><h3>Пиксель-арт</h3><p>Картинка в блоки: схема по рядам, смета и команды для WorldEdit.</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-model3d"><span class="tool-no">13</span><h3>3D-модель в блоки</h3><p>OBJ и STL в воксели: слои, предпросмотр и команды установки.</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-schematic"><span class="tool-no">14</span><h3>Просмотр схематик</h3><p>.schem и .litematic в браузере: размеры, слои, материалы.</p><span class="go">Открыть →</span></a>
+        <a class="tool-card" href="#t-give"><span class="tool-no">15</span><h3>Генератор команд</h3><p>/give с названием, описанием, зачарованиями и цветом брони.</p><span class="go">Открыть →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 Цветовые коды -->
+  <section class="tool-block" id="t-colors">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">01</span>
+        <div>
+          <h2>Цветовые коды</h2>
+          <p class="tool-note">Наберите строку и расставьте цвета кнопками — они вставятся в позицию курсора. Инструмент понимает и §-, и &amp;-коды и отдаёт строку в том виде, который ждёт конкретный конфиг.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-2">
+          <div>
+            <label class="fld"><span>Текст с кодами</span>
+              <textarea id="ccText" rows="4" spellcheck="false">&amp;aПривет, &amp;e&amp;lмир&amp;r! &amp;7Это сервер «Настроение»</textarea>
+            </label>
+            <span class="ctl-label" style="margin-top:14px">Цвета</span>
+            <div class="palette" id="ccColors"></div>
+            <span class="ctl-label" style="margin-top:14px">Форматирование</span>
+            <div class="palette" id="ccFormats"></div>
+            <div class="row-actions">
+              <button class="btn btn-sm" type="button" id="ccReset">Сбросить</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="ccClear">Очистить</button>
+            </div>
+            <p class="mini-note" style="margin-top:10px">Кнопки вставляют код в текст. Коды действуют до следующего цвета или до <code>&amp;r</code>.</p>
+          </div>
+          <div>
+            <span class="ctl-label">Предпросмотр</span>
+            <div class="mc-preview" id="ccPreview"></div>
+            <div class="outs" id="ccOut" style="margin-top:14px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Конструктор баннеров -->
+  <section class="tool-block" id="t-banner">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">02</span>
+        <div>
+          <h2>Конструктор баннеров</h2>
+          <p class="tool-note">Соберите рисунок слоями: сначала полотно, потом узоры с красителями. Порядок слоёв важен — верхний слой ложится последним. Превью приблизительное, а команда точная.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-2">
+          <div>
+            <div class="ctl ctl-3">
+              <label class="fld"><span>Полотно</span><select id="bnBase"></select></label>
+              <label class="fld"><span>Узор</span><select id="bnPattern"></select></label>
+              <label class="fld"><span>Краситель</span><select id="bnDye"></select></label>
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-sm" type="button" id="bnAdd">Добавить слой</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="bnClear">Очистить слои</button>
+              <label class="fld" style="display:flex;align-items:center;gap:8px;margin:0">
+                <input type="checkbox" id="bnShield" style="width:16px;height:16px;padding:0">
+                <span style="margin:0">щит</span>
+              </label>
+            </div>
+            <span class="ctl-label" style="margin-top:16px">Слои <span id="bnCount" class="muted"></span></span>
+            <div class="layer-list" id="bnLayers"></div>
+            <div class="outs" id="bnOut" style="margin-top:14px"></div>
+          </div>
+          <div class="stage">
+            <div class="banner-col">
+              <canvas id="bnCanvas" width="20" height="40" style="width:160px;height:320px"></canvas>
+              <span>полотно 20 × 40</span>
+            </div>
+            <div class="banner-col">
+              <canvas id="bnShieldCanvas" width="20" height="20" style="width:128px;height:128px"></canvas>
+              <span>щит</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Буквы -->
+  <section class="tool-block" id="t-letters">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">03</span>
+        <div>
+          <h2>Буквы на баннерах</h2>
+          <p class="tool-note">Слово из флагов: каждая буква — свой набор узоров. Латинские A–Z, цифры и русский алфавит. Под рядом — количество флагов, смета шерсти и красителей и команды на каждый флаг.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-3">
+          <label class="fld"><span>Слово</span><input id="ltWord" value="СКЛАД" maxlength="24" spellcheck="false"></label>
+          <label class="fld"><span>Полотно</span><select id="ltBase"></select></label>
+          <label class="fld"><span>Цвет букв</span><select id="ltDye"></select></label>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-sm" type="button" id="ltBuild">Собрать ряд</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="ltCopy">Копировать все команды</button>
+        </div>
+        <div class="letter-stage" id="ltStage"></div>
+        <p class="err-line" id="ltErr" hidden></p>
+        <div class="stat-row" id="ltStats"></div>
+        <div class="outs" id="ltOut" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Незер -->
+  <section class="tool-block" id="t-nether">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">04</span>
+        <div>
+          <h2>Координаты Незера</h2>
+          <p class="tool-note">Портал связывает точки с шагом 8:1. Введите координаты и выберите, откуда считаете, — получите точку на той стороне и подсказку, что делать с Y.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-3">
+          <label class="fld"><span>X</span><input type="number" id="nwX" value="800" step="1"></label>
+          <label class="fld"><span>Z</span><input type="number" id="nwZ" value="-400" step="1"></label>
+          <label class="fld"><span>Точка в</span><select id="nwFrom"><option value="over">Обычном мире</option><option value="nether">Незере</option></select></label>
+        </div>
+        <div class="stat-row" id="nwOut"></div>
+        <p class="mini-note" id="nwNote" style="margin-top:12px"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Зелья -->
+  <section class="tool-block" id="t-potions">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">05</span>
+        <div>
+          <h2>Калькулятор зелий</h2>
+          <p class="tool-note">Выберите эффект и его вариант — инструмент покажет порядок варки, точный набор ингредиентов на партию и сколько уйдёт топлива. Считает без учёта деревни и торговли.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-3">
+          <label class="fld"><span>Эффект</span><select id="ptEffect"></select></label>
+          <label class="fld"><span>Сила</span><select id="ptLevel"><option value="1">обычное</option><option value="2">усиленное (II)</option></select></label>
+          <label class="fld"><span>Длительность</span><select id="ptTime"><option value="1">обычная</option><option value="2">продлённая</option></select></label>
+          <label class="fld"><span>Форма</span><select id="ptForm"><option value="drink">питьё</option><option value="splash">взрывное</option><option value="lingering">туманное</option></select></label>
+          <label class="fld"><span>Порций</span><input type="number" id="ptCount" value="1" min="1" max="999" step="1"></label>
+          <label class="fld"><span>Топливо</span><select id="ptFuel"><option value="blaze">огненный стержень</option><option value="coal">уголь</option><option value="lava">лава</option></select></label>
+        </div>
+        <div class="outs" id="ptOut" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Чанки -->
+  <section class="tool-block" id="t-chunks">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">06</span>
+        <div>
+          <h2>Координаты и чанки</h2>
+          <p class="tool-note">Чанк — квадрат 16 × 16 блоков. Введите координаты: получите номер чанка, место внутри него, регион и расстояние до второй точки.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-3">
+          <label class="fld"><span>X</span><input type="number" id="chX" value="-125" step="1"></label>
+          <label class="fld"><span>Z</span><input type="number" id="chZ" value="73" step="1"></label>
+          <label class="fld"><span>Вторая точка X / Z</span>
+            <div style="display:flex;gap:8px">
+              <input type="number" id="chX2" value="164" step="1">
+              <input type="number" id="chZ2" value="245" step="1">
+            </div>
+          </label>
+        </div>
+        <div class="stat-row" id="chOut"></div>
+        <p class="mini-note" style="margin-top:12px">На ПК координаты видны по F3, координаты чанка — в строке Chunk, скопировать точку в буфер — F3+C. На телефоне включите «Показывать координаты» в настройках мира. Дробную часть игра округляет вниз, поэтому отрицательные числа считаются к меньшему блоку: −0,5 — это X −1.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Наковальня -->
+  <section class="tool-block" id="t-anvil">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">07</span>
+        <div>
+          <h2>Порядок зачарований</h2>
+          <p class="tool-note">Каждая операция на наковальне повышает штраф за повторную работу: следующая работа над предметом стоит вдвое дороже. Инструмент показывает, где вы упрётесь в 40 уровней.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-3">
+          <label class="fld"><span>Книг с зачарованиями</span><input type="number" id="anBooks" value="4" min="1" max="10" step="1"></label>
+          <label class="fld"><span>Стоимость одной книги</span><input type="number" id="anCost" value="1" min="1" max="39" step="1"></label>
+          <label class="fld"><span>Порядок</span><select id="anMode"><option value="one">по одной на предмет</option><option value="tree">парами, потом на предмет</option></select></label>
+        </div>
+        <div class="stat-row" id="anStats"></div>
+        <div class="tool-table" id="anTable"></div>
+        <p class="warn-line" id="anWarn" hidden></p>
+        <p class="mini-note" style="margin-top:10px">Считается только штраф за повторную работу; стоимость самих зачарований зависит от редкости и уровня книг и добавляется сверху. В творческом режиме штраф не растёт.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 Опыт -->
+  <section class="tool-block" id="t-xp">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">08</span>
+        <div>
+          <h2>Калькулятор опыта</h2>
+          <p class="tool-note">Сколько очков опыта нужно, чтобы подняться с одного уровня на другой, и сколько это пузырьков опыта. Формулы те же, что в игре: до 16-го уровня, с 17-го по 31-й и с 32-го.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-3">
+          <label class="fld"><span>Текущий уровень</span><input type="number" id="xpFrom" value="0" min="0" max="21862" step="1"></label>
+          <label class="fld"><span>Нужный уровень</span><input type="number" id="xpTo" value="30" min="0" max="21862" step="1"></label>
+          <label class="fld"><span>Способ</span><select id="xpMode"><option value="table">таблица уровней</option><option value="orbs">пузырьки опыта</option></select></label>
+        </div>
+        <div class="stat-row" id="xpOut"></div>
+        <div class="tool-table" id="xpTable"></div>
+        <p class="mini-note" style="margin-top:10px">Очки опыта и уровни — разные вещи: смерть отнимает уровни, а не очки. Пузырёк опыта даёт от 3 до 11 очков, поэтому количество пузырьков — оценка, а не точное число.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 Крепость -->
+  <section class="tool-block" id="t-stronghold">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">09</span>
+        <div>
+          <h2>Поиск крепости</h2>
+          <p class="tool-note">Бросьте око Эндера, запишите координаты и направление (yaw), пройдите несколько десятков блоков и бросьте ещё раз. Пересечение двух лучей даёт крепость с погрешностью в несколько блоков.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-2">
+          <div class="ctl ctl-3">
+            <label class="fld"><span>Бросок 1 · X</span><input type="number" id="shX1" value="0" step="1"></label>
+            <label class="fld"><span>Z</span><input type="number" id="shZ1" value="0" step="1"></label>
+            <label class="fld"><span>Yaw</span><input type="number" id="shA1" value="-40" step="0.1"></label>
+            <label class="fld"><span>Бросок 2 · X</span><input type="number" id="shX2" value="60" step="1"></label>
+            <label class="fld"><span>Z</span><input type="number" id="shZ2" value="0" step="1"></label>
+            <label class="fld"><span>Yaw</span><input type="number" id="shA2" value="-25" step="0.1"></label>
+          </div>
+          <div>
+            <div class="stat-row" id="shOut" style="margin-top:0"></div>
+            <p class="mini-note" style="margin-top:12px">Yaw в игре: 0 — юг (+Z), 90 — запад (−X), −90 — восток (+X), 180 — север (−Z). Око летит по горизонтали, поэтому важен только угол поворота.<br>Точный способ без тригонометрии: встаньте в точке броска и нажмите F3+C — в буфер попадёт строка с вашими координатами и углом.</p>
+          </div>
+        </div>
+        <div class="outs" id="shCmd" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Красители -->
+  <section class="tool-block" id="t-dyes">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">10</span>
+        <div>
+          <h2>Красители</h2>
+          <p class="tool-note">Все шестнадцать красителей: из чего получаются, с чем смешиваются и что ими красят. Смешивание — бесформенный рецепт в сетке крафта, порядок ячеек не важен.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-3">
+          <label class="fld"><span>Краситель 1</span><select id="dyA"></select></label>
+          <label class="fld"><span>Краситель 2</span><select id="dyB"></select></label>
+          <label class="fld"><span>Результат</span><div class="stat" id="dyMix" style="min-height:44px;display:grid;align-content:center"></div></label>
+        </div>
+        <div class="tool-table" id="dyTable" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Блоки -->
+  <section class="tool-block" id="t-blocks">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">11</span>
+        <div>
+          <h2>Калькулятор блоков</h2>
+          <p class="tool-note">Сколько блоков нужно на стену, площадку или коробку — и во что это превращается: стаки, шалкеры, сундуки, топливо для обжига.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-3">
+          <label class="fld"><span>Что строим</span><select id="blMode"><option value="wall">стена</option><option value="floor">площадка</option><option value="box">коробка</option></select></label>
+          <label class="fld"><span>Материал</span><select id="blMat">
+            <option value="raw">камень (обжиг)</option>
+            <option value="cut">каменные кирпичи (камнерез)</option>
+            <option value="planks">доски</option>
+            <option value="concrete">бетон</option>
+          </select></label>
+          <label class="fld"><span>Длина, блоков</span><input type="number" id="blW" value="20" min="1" max="512" step="1"></label>
+          <label class="fld"><span>Высота, блоков</span><input type="number" id="blH" value="5" min="1" max="256" step="1"></label>
+          <label class="fld"><span>Глубина, блоков</span><input type="number" id="blD" value="12" min="1" max="512" step="1"></label>
+          <label class="fld"><span>Слой</span><select id="blThick"><option value="1">1 блок</option><option value="2">2 блока</option><option value="3">3 блока</option></select></label>
+        </div>
+        <div class="stat-row" id="blOut"></div>
+        <div class="outs" id="blCmd" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 Пиксель-арт -->
+  <section class="tool-block" id="t-pixel">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">12</span>
+        <div>
+          <h2>Пиксель-арт</h2>
+          <p class="tool-note">Загрузите картинку — она превратится в мозаику из блоков. Прозрачные пиксели пропускаются, цвета подбираются из выбранной палитры. Результат — схема по рядам, смета и команды.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-3">
+          <div class="drop">
+            <label class="btn btn-sm" for="pxFile">Выбрать картинку</label>
+            <input type="file" id="pxFile" accept="image/*">
+            <small id="pxFileName">PNG, JPG или WebP · до 8 МБ</small>
+          </div>
+          <label class="fld"><span>Ширина, блоков</span><input type="number" id="pxWidth" value="48" min="8" max="160" step="1"></label>
+          <label class="fld"><span>Палитра</span><select id="pxPalette">
+            <option value="concrete">бетон (16 цветов)</option>
+            <option value="wool">шерсть (16 цветов)</option>
+            <option value="mixed">бетон + шерсть</option>
+          </select></label>
+          <label class="fld"><span>Куда ставим</span><select id="pxMode"><option value="wall">стена</option><option value="floor">пол</option></select></label>
+        </div>
+        <div class="stage" style="margin-top:16px">
+          <div class="banner-col">
+            <canvas id="pxCanvas" width="16" height="16" style="width:auto;max-width:420px;height:auto"></canvas>
+            <span id="pxSize">нет файла</span>
+          </div>
+          <div style="flex:1 1 320px">
+            <div class="stat-row" id="pxStats" style="margin-top:0"></div>
+            <div class="outs" id="pxOut" style="margin-top:12px"></div>
+          </div>
+        </div>
+        <div class="tool-table" id="pxTable" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 3D -->
+  <section class="tool-block" id="t-model3d">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">13</span>
+        <div>
+          <h2>3D-модель в блоки</h2>
+          <p class="tool-note">Загрузите модель в OBJ или STL — инструмент разложит её по сетке блоков. Разрешение задаётся длиной большей стороны в блоках. Формат GLB и FBX не поддерживается: пересохраните модель в OBJ.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-3">
+          <div class="drop">
+            <label class="btn btn-sm" for="mdFile">Выбрать модель</label>
+            <input type="file" id="mdFile" accept=".obj,.stl">
+            <small id="mdFileName">OBJ или STL · до 32 МБ</small>
+          </div>
+          <label class="fld"><span>Длина большей стороны, блоков</span><input type="number" id="mdSize" value="24" min="4" max="96" step="1"></label>
+          <label class="fld"><span>Материал</span><select id="mdMat">
+            <option value="concrete">бетон</option>
+            <option value="wool">шерсть</option>
+            <option value="stone">камень и его варианты</option>
+          </select></label>
+        </div>
+        <div class="stage" style="margin-top:16px">
+          <div class="banner-col">
+            <canvas id="mdCanvas" width="360" height="300" style="width:auto;max-width:420px;height:auto"></canvas>
+            <span id="mdDims">нет файла</span>
+          </div>
+          <div style="flex:1 1 320px">
+            <div class="stat-row" id="mdStats" style="margin-top:0"></div>
+            <div class="outs" id="mdOut" style="margin-top:12px"></div>
+          </div>
+        </div>
+        <div class="tool-table" id="mdTable" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 Схематики -->
+  <section class="tool-block" id="t-schematic">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">14</span>
+        <div>
+          <h2>Просмотр схематик</h2>
+          <p class="tool-note">Откройте .schem из WorldEdit или .litematic из Litematica и посмотрите постройку в разрезе: размеры, карта верхнего слоя, материалы в стаках. Файл читается в браузере.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-3">
+          <div class="drop">
+            <label class="btn btn-sm" for="scFile">Выбрать файл</label>
+            <input type="file" id="scFile" accept=".schem,.schematic,.litematic,.nbt">
+            <small id="scFileName">.schem · .litematic · .nbt</small>
+          </div>
+          <label class="fld"><span>Слой сверху</span><input type="number" id="scLayer" value="0" min="0" step="1"></label>
+          <label class="fld"><span>Вид</span><select id="scView"><option value="height">верхняя поверхность</option><option value="slice">выбранный слой</option></select></label>
+        </div>
+        <div class="stage" style="margin-top:16px">
+          <div class="map-wrap" style="flex:1 1 420px"><canvas id="scCanvas" width="300" height="300" style="width:auto;max-width:100%;height:auto"></canvas></div>
+          <div style="flex:0 1 300px">
+            <div class="stat-row" id="scStats" style="margin-top:0"></div>
+            <p class="err-line" id="scErr" hidden></p>
+            <div class="outs" id="scOut" style="margin-top:12px"></div>
+          </div>
+        </div>
+        <div class="tool-table" id="scTable" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 /give -->
+  <section class="tool-block" id="t-give">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="tool-num">15</span>
+        <div>
+          <h2>Генератор команд</h2>
+          <p class="tool-note">Соберите предмет и получите готовую команду /give: название цветом, описание, зачарования, неразрушимость и цвет кожи для брони. Синтаксис — для Java 1.21.5 и новее.</p>
+        </div>
+        <a class="tool-up" href="#tools">К списку ↑</a>
+      </div>
+      <div class="tool-panel">
+        <div class="ctl ctl-2">
+          <div>
+            <div class="ctl ctl-3">
+              <label class="fld"><span>Предмет</span><input id="gvItem" list="gvItems" value="diamond_sword" spellcheck="false"><datalist id="gvItems"></datalist></label>
+              <label class="fld"><span>Количество</span><input type="number" id="gvCount" value="1" min="1" max="64" step="1"></label>
+              <label class="fld"><span>Кому</span><input id="gvTarget" value="@p" spellcheck="false"></label>
+            </div>
+            <div class="ctl ctl-2" style="margin-top:14px">
+              <label class="fld"><span>Название</span><input id="gvName" value="Экскалибур" maxlength="60"></label>
+              <label class="fld"><span>Цвет названия</span><select id="gvColor"></select></label>
+            </div>
+            <label class="fld" style="margin-top:14px"><span>Описание построчно</span><textarea id="gvLore" rows="2" spellcheck="false">Заточено у наковальни
+Не ломается</textarea></label>
+            <label class="fld" style="margin-top:14px"><span>Зачарования: id:уровень через запятую</span><textarea id="gvEnch" rows="2" spellcheck="false">sharpness:5, unbreaking:3, mending:1</textarea></label>
+            <div class="ctl ctl-2" style="margin-top:14px">
+              <label class="fld"><span>Цвет кожи (только для брони)</span><input id="gvLeather" value="#8b4513" spellcheck="false"></label>
+              <label class="fld" style="align-content:end"><span>&nbsp;</span>
+                <label style="display:flex;align-items:center;gap:8px;height:44px"><input type="checkbox" id="gvUnbreak" style="width:16px;height:16px;padding:0"> неразрушимый</label>
+              </label>
+            </div>
+          </div>
+          <div>
+            <div class="outs" id="gvOut"></div>
+            <div class="chip-row" id="gvEnchChips"></div>
+            <div class="tool-table" id="gvTable" style="margin-top:14px"></div>
+            <p class="mini-note" style="margin-top:10px">Название и описание показываются только в подсказке предмета. Зачарования выше ванильных ограничений (например, sharpness:10) работают, но выглядеть будут непривычно.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Настроение</h4>
+        <p>Фан-проект Minecraft-сервера. Не связан с Mojang Studios и Microsoft.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <a href="plans.html">Тарифы</a>
+        <a href="coins.html">Монеты</a>
+        <a href="tools.html">Инструменты</a>
+        <a href="rules.html">Правила</a>
+        <a href="pavilions.html">Павильоны</a>
+        <a href="account.html">Аккаунт</a>
+      </div>
+      <div>
+        <h4>Поддержка</h4>
+        <p>Вопросы по оплате, тарифам и доступу — в личном чате с администрацией. Ответ приходит в тот же раздел.</p>
+        <p>Почта: <a href="mailto:nastroy.mine.ticket@yandex.ru">nastroy.mine.ticket@yandex.ru</a></p>
+      </div>
+    </div>
+    <div class="foot-docs">
+      <a class="btn btn-ghost btn-sm" href="terms.html">Пользовательское соглашение</a>
+      <a class="btn btn-ghost btn-sm" href="privacy.html">Политика конфиденциальности</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 «Настроение» · by KOT</span>
+      <span>Paper 1.21.11 · Java 21 · PBKDF2</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/avatar.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/banner-letters.js"></script>
+<script src="assets/banner.js"></script>
+<script src="assets/voxel.js"></script>
+<script src="assets/tools.js"></script>
+</body>
+</html>

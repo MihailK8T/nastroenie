@@ -371,16 +371,18 @@
     if (!canvas) { return { set: function () {}, render: function () {} }; }
     var state = { vox: [], yaw: -0.72, drag: null, raf: 0 };
 
-    function poly(ctx, pts, color) {
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.moveTo(pts[0][0], pts[0][1]);
-      for (var i = 1; i < pts.length; i++) { ctx.lineTo(pts[i][0], pts[i][1]); }
-      ctx.closePath();
-      ctx.fill();
+    var shadeCache = {};
+
+    function shades(col) {
+      var s = shadeCache[col];
+      if (!s) {
+        s = { t: shadeHex(col, 1), s1: shadeHex(col, 0.78), s2: shadeHex(col, 0.6) };
+        shadeCache[col] = s;
+      }
+      return s;
     }
 
-    function render() {
+    function render(quick) {
       var ctx = canvas.getContext("2d");
       var W = canvas.width, H = canvas.height;
       ctx.fillStyle = "#0d0f10";
@@ -393,23 +395,35 @@
         ctx.fillText("3D-вид появится после загрузки файла", W / 2, H / 2);
         return;
       }
-      var cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+      var cols = state.cols || [];
+      var n = list.length;
+      var cyw = Math.cos(state.yaw), syw = Math.sin(state.yaw);
       var tilt = 0.6;
-      function proj(x, y, z) {
-        var rx = x * cy - z * sy;
-        var rz = x * sy + z * cy;
-        return [rx, rz * tilt - y, rz];
+
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      var minK = Infinity, maxK = -Infinity;
+      var keys = new Float32Array(n);
+      var i, v, x, y, z, k;
+      for (i = 0; i < n; i++) {
+        v = list[i]; x = v[0]; y = v[1]; z = v[2];
+        if (x < minX) { minX = x; } if (x > maxX) { maxX = x; }
+        if (y < minY) { minY = y; } if (y > maxY) { maxY = y; }
+        if (z < minZ) { minZ = z; } if (z > maxZ) { maxZ = z; }
+        k = x * syw + z * cyw;
+        keys[i] = k;
+        if (k < minK) { minK = k; } if (k > maxK) { maxK = k; }
       }
+
       var minPx = Infinity, maxPx = -Infinity, minPy = Infinity, maxPy = -Infinity;
-      var bstep = Math.max(1, Math.ceil(list.length / 20000));
-      for (var i = 0; i < list.length; i += bstep) {
-        var p = list[i];
-        for (var cc = 0; cc < 2; cc++) {
-          var q = proj(p[0] + cc, p[1] + cc, p[2] + cc);
-          if (q[0] < minPx) { minPx = q[0]; }
-          if (q[0] > maxPx) { maxPx = q[0]; }
-          if (q[1] < minPy) { minPy = q[1]; }
-          if (q[1] > maxPy) { maxPy = q[1]; }
+      for (var bx = 0; bx < 2; bx++) {
+        for (var by = 0; by < 2; by++) {
+          for (var bz = 0; bz < 2; bz++) {
+            var X = bx ? maxX + 1 : minX, Y = by ? maxY + 1 : minY, Z = bz ? maxZ + 1 : minZ;
+            var rx = X * cyw - Z * syw, rz = X * syw + Z * cyw;
+            var px = rx, py = rz * tilt - Y;
+            if (px < minPx) { minPx = px; } if (px > maxPx) { maxPx = px; }
+            if (py < minPy) { minPy = py; } if (py > maxPy) { maxPy = py; }
+          }
         }
       }
       var bw = Math.max(0.001, maxPx - minPx), bh = Math.max(0.001, maxPy - minPy);
@@ -417,26 +431,84 @@
       var ox = (W - bw * s) / 2 - minPx * s;
       var oy = (H - bh * s) / 2 - minPy * s;
 
-      var sorted = list.slice().sort(function (a, b) {
-        return (a[0] * sy + a[2] * cy) - (b[0] * sy + b[2] * cy);
-      });
-      var step = Math.max(1, Math.ceil(sorted.length / 45000));
-      var sideX = sy > 0, sideZ = cy > 0;
-      function P(px, py, pz) { var r = proj(px, py, pz); return [ox + r[0] * s, oy + r[1] * s]; }
-      for (var j = 0; j < sorted.length; j += step) {
-        var v = sorted[j], x = v[0], y = v[1], z = v[2];
-        var col = colorOf ? colorOf(v) : "#b7bdb7";
-        poly(ctx, [P(x, y + 1, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)], shadeHex(col, 1));
-        var xi = sideX ? x + 1 : x;
-        poly(ctx, [P(xi, y, z), P(xi, y + 1, z), P(xi, y + 1, z + 1), P(xi, y, z + 1)], shadeHex(col, 0.76));
-        var zi = sideZ ? z + 1 : z;
-        poly(ctx, [P(x, y, zi), P(x + 1, y, zi), P(x + 1, y + 1, zi), P(x, y + 1, zi)], shadeHex(col, 0.58));
+      var cap = quick ? 5000 : 24000;
+      var step = Math.max(1, Math.ceil(n / cap));
+
+      var nb = 1024;
+      var span = Math.max(1e-6, maxK - minK);
+      var counts = new Uint32Array(nb + 1);
+      var idx, bin;
+      for (idx = 0; idx < n; idx += step) {
+        bin = ((keys[idx] - minK) / span * nb) | 0;
+        counts[bin]++;
+      }
+      var total = 0, tmp;
+      for (bin = 0; bin <= nb; bin++) { tmp = counts[bin]; counts[bin] = total; total += tmp; }
+      var order = new Uint32Array(total);
+      var cursor = new Uint32Array(nb + 1);
+      for (bin = 0; bin <= nb; bin++) { cursor[bin] = counts[bin]; }
+      for (idx = 0; idx < n; idx += step) {
+        bin = ((keys[idx] - minK) / span * nb) | 0;
+        order[cursor[bin]++] = idx;
+      }
+
+      var sideX = syw > 0, sideZ = cyw > 0;
+      var oi, vv, vx, vy, vz, col, sh;
+      var r0, d0, rX, dX, rZ, dZ, rXZ, dXZ;
+      var ax, az, bx2, bz2, cx, cz, dx, dz, aty, bty, cty, dty;
+      for (oi = 0; oi < total; oi++) {
+        idx = order[oi];
+        vv = list[idx];
+        vx = vv[0]; vy = vv[1]; vz = vv[2];
+        col = cols[idx] || "#b7bdb7";
+        sh = shades(col);
+
+        r0 = vx * cyw - vz * syw;
+        d0 = vx * syw + vz * cyw;
+        rX = r0 + cyw; dX = d0 + syw;
+        rZ = r0 - syw; dZ = d0 + cyw;
+        rXZ = r0 + cyw - syw; dXZ = d0 + syw + cyw;
+
+        ax = ox + r0 * s; az = oy + (d0 * tilt - vy) * s;
+        bx2 = ox + rX * s; bz2 = oy + (dX * tilt - vy) * s;
+        cx = ox + rXZ * s; cz = oy + (dXZ * tilt - vy) * s;
+        dx = ox + rZ * s; dz = oy + (dZ * tilt - vy) * s;
+        aty = az - s; bty = bz2 - s; cty = cz - s; dty = dz - s;
+
+        ctx.fillStyle = sh.t;
+        ctx.beginPath();
+        ctx.moveTo(ax, aty); ctx.lineTo(bx2, bty); ctx.lineTo(cx, cty); ctx.lineTo(dx, dty);
+        ctx.closePath(); ctx.fill();
+        if (quick) { continue; }
+
+        if (sideX) {
+          ctx.fillStyle = sh.s1;
+          ctx.beginPath();
+          ctx.moveTo(bx2, bz2); ctx.lineTo(bx2, bty); ctx.lineTo(cx, cty); ctx.lineTo(cx, cz);
+          ctx.closePath(); ctx.fill();
+        } else {
+          ctx.fillStyle = sh.s1;
+          ctx.beginPath();
+          ctx.moveTo(ax, az); ctx.lineTo(ax, aty); ctx.lineTo(dx, dty); ctx.lineTo(dx, dz);
+          ctx.closePath(); ctx.fill();
+        }
+
+        if (sideZ) {
+          ctx.fillStyle = sh.s2;
+          ctx.beginPath();
+          ctx.moveTo(dx, dz); ctx.lineTo(dx, dty); ctx.lineTo(cx, cty); ctx.lineTo(cx, cz);
+          ctx.closePath(); ctx.fill();
+        } else {
+          ctx.fillStyle = sh.s2;
+          ctx.beginPath();
+          ctx.moveTo(ax, az); ctx.lineTo(ax, aty); ctx.lineTo(bx2, bty); ctx.lineTo(bx2, bz2);
+          ctx.closePath(); ctx.fill();
+        }
       }
     }
-
     function schedule() {
       if (state.raf) { return; }
-      state.raf = requestAnimationFrame(function () { state.raf = 0; render(); });
+      state.raf = requestAnimationFrame(function () { state.raf = 0; render(true); });
     }
 
     canvas.style.touchAction = "none";
@@ -453,14 +525,19 @@
       state.drag.y = e.clientY;
       schedule();
     });
-    function stop() { state.drag = null; canvas.style.cursor = "grab"; }
+    function stop() { state.drag = null; canvas.style.cursor = "grab"; render(false); }
     canvas.addEventListener("pointerup", stop);
     canvas.addEventListener("pointercancel", stop);
     canvas.addEventListener("pointerleave", function () { if (state.drag) { return; } state.drag = null; });
-    canvas.addEventListener("dblclick", function () { state.yaw = -0.72; render(); });
+    canvas.addEventListener("dblclick", function () { state.yaw = -0.72; render(false); });
 
     return {
-      set: function (vox) { state.vox = vox || []; render(); },
+      set: function (vox) {
+        state.vox = vox || [];
+        state.cols = state.vox.map(function (v) { return colorOf ? colorOf(v) : "#b7bdb7"; });
+        shadeCache = {};
+        render(false);
+      },
       render: render
     };
   }
@@ -851,7 +928,7 @@
       if (iso3d) {
         var gw = grid.w, gh = grid.h, gl = grid.l;
         var vox = [];
-        var limit = 60000;
+        var limit = 35000;
         outer: for (var vy = 0; vy < gh; vy++) {
           for (var vz = 0; vz < gl; vz++) {
             for (var vx = 0; vx < gw; vx++) {

@@ -355,35 +355,125 @@
     return { voxels: voxels, sx: sx, sy: sy, sz: sz };
   }
 
-  function paintIso(canvas, vox) {
-    var ctx = canvas.getContext("2d");
-    var W = canvas.width, H = canvas.height;
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#0d0f10";
-    ctx.fillRect(0, 0, W, H);
-    var s = Math.min(W / ((vox.sx + vox.sz) * 0.9), H / (vox.sy + (vox.sx + vox.sz) * 0.5)) * 0.72;
-    if (!isFinite(s) || s <= 0) { s = 2; }
-    var ox = W / 2, oy = H * 0.28;
-    var list = vox.voxels.slice().sort(function (a, b) {
-      return (a[0] + a[2] + a[1]) - (b[0] + b[2] + b[1]);
-    });
-    var limit = 40000;
-    var step = Math.max(1, Math.ceil(list.length / limit));
-    for (var i = 0; i < list.length; i += step) {
-      var p = list[i];
-      var px = ox + (p[0] - p[2]) * 0.866 * s;
-      var py = oy + ((p[0] + p[2]) * 0.5 - p[1]) * s;
-      var shade = 0.55 + 0.45 * (p[1] / Math.max(1, vox.sy - 1));
-      var col = Math.round(120 + 90 * shade);
-      ctx.fillStyle = "rgb(" + Math.round(col * 0.86) + "," + Math.round(col * 0.95) + "," + col + ")";
-      ctx.fillRect(px - s / 2, py - s / 2, s, s);
+  function shadeHex(hex, k) {
+    if (!hex || hex.charAt(0) !== "#") { return hex || "#8a8f8a"; }
+    var h = hex.slice(1);
+    if (h.length === 3) { h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2); }
+    var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    if (!isFinite(r) || !isFinite(g) || !isFinite(b)) { return hex; }
+    r = Math.max(0, Math.min(255, Math.round(r * k)));
+    g = Math.max(0, Math.min(255, Math.round(g * k)));
+    b = Math.max(0, Math.min(255, Math.round(b * k)));
+    return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+
+  function makeIso(canvas, colorOf) {
+    if (!canvas) { return { set: function () {}, render: function () {} }; }
+    var state = { vox: [], yaw: -0.72, drag: null, raf: 0 };
+
+    function poly(ctx, pts, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (var i = 1; i < pts.length; i++) { ctx.lineTo(pts[i][0], pts[i][1]); }
+      ctx.closePath();
+      ctx.fill();
     }
+
+    function render() {
+      var ctx = canvas.getContext("2d");
+      var W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#0d0f10";
+      ctx.fillRect(0, 0, W, H);
+      var list = state.vox;
+      if (!list || !list.length) {
+        ctx.fillStyle = "#6a706c";
+        ctx.font = "13px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("3D-вид появится после загрузки файла", W / 2, H / 2);
+        return;
+      }
+      var cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+      var tilt = 0.6;
+      function proj(x, y, z) {
+        var rx = x * cy - z * sy;
+        var rz = x * sy + z * cy;
+        return [rx, rz * tilt - y, rz];
+      }
+      var minPx = Infinity, maxPx = -Infinity, minPy = Infinity, maxPy = -Infinity;
+      var bstep = Math.max(1, Math.ceil(list.length / 20000));
+      for (var i = 0; i < list.length; i += bstep) {
+        var p = list[i];
+        for (var cc = 0; cc < 2; cc++) {
+          var q = proj(p[0] + cc, p[1] + cc, p[2] + cc);
+          if (q[0] < minPx) { minPx = q[0]; }
+          if (q[0] > maxPx) { maxPx = q[0]; }
+          if (q[1] < minPy) { minPy = q[1]; }
+          if (q[1] > maxPy) { maxPy = q[1]; }
+        }
+      }
+      var bw = Math.max(0.001, maxPx - minPx), bh = Math.max(0.001, maxPy - minPy);
+      var s = Math.min((W * 0.9) / bw, (H * 0.9) / bh);
+      var ox = (W - bw * s) / 2 - minPx * s;
+      var oy = (H - bh * s) / 2 - minPy * s;
+
+      var sorted = list.slice().sort(function (a, b) {
+        return (a[0] * sy + a[2] * cy) - (b[0] * sy + b[2] * cy);
+      });
+      var step = Math.max(1, Math.ceil(sorted.length / 45000));
+      var sideX = sy > 0, sideZ = cy > 0;
+      function P(px, py, pz) { var r = proj(px, py, pz); return [ox + r[0] * s, oy + r[1] * s]; }
+      for (var j = 0; j < sorted.length; j += step) {
+        var v = sorted[j], x = v[0], y = v[1], z = v[2];
+        var col = colorOf ? colorOf(v) : "#b7bdb7";
+        poly(ctx, [P(x, y + 1, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)], shadeHex(col, 1));
+        var xi = sideX ? x + 1 : x;
+        poly(ctx, [P(xi, y, z), P(xi, y + 1, z), P(xi, y + 1, z + 1), P(xi, y, z + 1)], shadeHex(col, 0.76));
+        var zi = sideZ ? z + 1 : z;
+        poly(ctx, [P(x, y, zi), P(x + 1, y, zi), P(x + 1, y + 1, zi), P(x, y + 1, zi)], shadeHex(col, 0.58));
+      }
+    }
+
+    function schedule() {
+      if (state.raf) { return; }
+      state.raf = requestAnimationFrame(function () { state.raf = 0; render(); });
+    }
+
+    canvas.style.touchAction = "none";
+    canvas.style.cursor = "grab";
+    canvas.addEventListener("pointerdown", function (e) {
+      state.drag = { x: e.clientX, y: e.clientY };
+      canvas.style.cursor = "grabbing";
+      if (canvas.setPointerCapture) { canvas.setPointerCapture(e.pointerId); }
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      if (!state.drag) { return; }
+      state.yaw += (e.clientX - state.drag.x) * 0.012;
+      state.drag.x = e.clientX;
+      state.drag.y = e.clientY;
+      schedule();
+    });
+    function stop() { state.drag = null; canvas.style.cursor = "grab"; }
+    canvas.addEventListener("pointerup", stop);
+    canvas.addEventListener("pointercancel", stop);
+    canvas.addEventListener("pointerleave", function () { if (state.drag) { return; } state.drag = null; });
+    canvas.addEventListener("dblclick", function () { state.yaw = -0.72; render(); });
+
+    return {
+      set: function (vox) { state.vox = vox || []; render(); },
+      render: render
+    };
   }
 
   function initModel() {
     var fileInput = $("mdFile");
     if (!fileInput) { return; }
     var current = null;
+    var lastMesh = null;
+    var lastName = "";
+    var matHex = { concrete: "#b9bdb9", wool: "#d8dcd6", stone: "#8d8d8d" };
+    var currentColor = matHex.concrete;
+    var iso = makeIso($("mdCanvas"), function () { return currentColor; });
 
     function run(mesh, name) {
       var out = $("mdOut");
@@ -394,7 +484,10 @@
       try {
         var vox = voxelize(mesh, size);
         current = vox;
-        paintIso($("mdCanvas"), vox);
+        lastMesh = mesh;
+        lastName = name;
+        currentColor = matHex[$("mdMat").value] || matHex.concrete;
+        iso.set(vox.voxels);
         $("mdDims").textContent = vox.sx + " × " + vox.sy + " × " + vox.sz + " блоков";
         var stats = $("mdStats");
         stats.textContent = "";
@@ -463,7 +556,11 @@
     });
     $("mdSize").addEventListener("input", function () {
       if (!current) { return; }
-      paintIso($("mdCanvas"), current);
+      iso.render();
+    });
+    $("mdMat").addEventListener("change", function () {
+      if (!lastMesh) { return; }
+      run(lastMesh, lastName);
     });
   }
 
@@ -711,13 +808,15 @@
     }
     var hash = 0;
     for (var j = 0; j < n.length; j++) { hash = (hash * 31 + n.charCodeAt(j)) % 360; }
-    return "hsl(" + hash + ",18%,48%)";
+    var fallback = ["#7f8a84", "#8a7f7a", "#79838f", "#8d8676", "#756f7c"];
+    return fallback[hash % fallback.length];
   }
 
   function initSchem() {
     var fileInput = $("scFile");
     if (!fileInput) { return; }
     var grid = null;
+    var iso3d = $("scCanvas3d") ? makeIso($("scCanvas3d"), function (v) { return v[3]; }) : null;
 
     function draw() {
       if (!grid) { return; }
@@ -749,6 +848,33 @@
           ctx.fillRect(x * cell, z * cell, cell, cell);
         }
       }
+      if (iso3d) {
+        var gw = grid.w, gh = grid.h, gl = grid.l;
+        var vox = [];
+        var limit = 60000;
+        outer: for (var vy = 0; vy < gh; vy++) {
+          for (var vz = 0; vz < gl; vz++) {
+            for (var vx = 0; vx < gw; vx++) {
+              var idxb = (vy * gl + vz) * gw + vx;
+              var nmb = grid.cells[idxb];
+              if (!nmb || nmb === "air" || nmb === "cave_air" || nmb === "void_air") { continue; }
+              var exposed = false;
+              var nb = [[vx - 1, vy, vz], [vx + 1, vy, vz], [vx, vy - 1, vz], [vx, vy + 1, vz], [vx, vy, vz - 1], [vx, vy, vz + 1]];
+              for (var ni = 0; ni < 6; ni++) {
+                var n = nb[ni];
+                if (n[0] < 0 || n[0] >= gw || n[1] < 0 || n[1] >= gh || n[2] < 0 || n[2] >= gl) { exposed = true; break; }
+                var nc = grid.cells[(n[1] * gl + n[2]) * gw + n[0]];
+                if (!nc || nc === "air" || nc === "cave_air" || nc === "void_air") { exposed = true; break; }
+              }
+              if (!exposed) { continue; }
+              vox.push([vx, vy, vz, blockColor(nmb)]);
+              if (vox.length >= limit) { break outer; }
+            }
+          }
+        }
+        iso3d.set(vox);
+      }
+
       var stats = $("scStats");
       stats.textContent = "";
       var counts = {}, nonAir = 0;

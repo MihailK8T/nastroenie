@@ -54,6 +54,10 @@
           <label class="fld"><span>Вид</span><select id="scView"><option value="height">верхняя поверхность</option><option value="slice">выбранный слой</option></select></label>
         </div>
         <div class="stage" style="margin-top:16px">
+          <div class="banner-col" style="flex:0 0 auto">
+            <canvas id="scCanvas3d" width="420" height="340" style="width:auto;max-width:460px;height:auto"></canvas>
+            <span>потяните мышью — поворот, двойной щелчок — сброс</span>
+          </div>
           <div class="map-wrap" style="flex:1 1 420px"><canvas id="scCanvas" width="300" height="300" style="width:auto;max-width:100%;height:auto"></canvas></div>
           <div style="flex:0 1 300px">
             <div class="stat-row" id="scStats" style="margin-top:0"></div>
@@ -109,7 +113,7 @@
 <script src="assets/site.js"></script>
 <script src="assets/banner-letters.js"></script>
 <script src="assets/banner.js?v=2"></script>
-<script src="assets/voxel.js"></script>
+<script src="assets/voxel.js?v=2"></script>
 <script src="assets/tools.js"></script>
 </body>
 </html>

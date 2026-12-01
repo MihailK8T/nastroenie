@@ -495,6 +495,26 @@
     return dyed ? dyeId : baseId;
   }
 
+  function paintLetter(cv, ch, baseId, dyeId) {
+    cv.width = 52;
+    cv.height = 104;
+    var ctx = cv.getContext("2d");
+    ctx.fillStyle = dyeById(baseId).hex;
+    ctx.fillRect(0, 0, 52, 104);
+    ctx.fillStyle = dyeById(dyeId).hex;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    var size = 58;
+    function setFont(s) { ctx.font = "700 " + s + 'px "Minecraft Rus","Pixelify Sans",sans-serif'; }
+    setFont(size);
+    var w = ctx.measureText(ch).width;
+    if (w > 42) { size = Math.max(18, Math.floor(size * 42 / w)); setFont(size); }
+    ctx.fillText(ch, 26, 54);
+    ctx.strokeStyle = "rgba(0,0,0,.3)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, 50, 102);
+  }
+
   function initLetters() {
     var baseSel = document.getElementById("ltBase");
     var dyeSel = document.getElementById("ltDye");
@@ -552,7 +572,7 @@
           return { pattern: l[0], dye: c };
         });
         patternTotal += cellLayers.length;
-        paint(cv, compose(base, cellLayers));
+        paintLetter(cv, ch, base, dye);
         cell.appendChild(cv);
         cell.appendChild(el("span", null, ch));
         stage.appendChild(cell);
@@ -591,6 +611,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done); }
     });
     build();
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(build); }
   }
 
   if (document.readyState === "loading") {

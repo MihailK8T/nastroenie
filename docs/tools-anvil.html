@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161718">
+<title>Порядок зачарований — инструменты «Настроение»</title>
+<meta name="description" content="Каждая операция на наковальне повышает штраф за повторную работу: следующая работа над предметом стоит вдвое дороже. Инструмент показывает, где вы упрётесь в 40 уровней.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/tools.css?v=8">
+</head>
+<body data-page="tools">
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Настроение</a>
+        <nav class="nav" aria-label="Разделы">
+      <a href="plans.html">Тарифы</a>
+      <a href="coins.html">Монеты</a>
+      <a href="tools.html" aria-current="page">Инструменты</a>
+      <a href="rules.html">Правила</a>
+      <a href="support.html">Поддержка</a>
+      <a href="account.html">Аккаунт</a>
+    </nav>
+    <div class="head-act" id="headerSlot">
+      <a class="btn btn-sm" href="account.html">Войти</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap page-head tool-page-head">
+    <p class="kicker">Инструмент 07 из 15 · Minecraft 1.21.11</p>
+    <h1>Порядок зачарований</h1>
+    <p class="lead">Каждая операция на наковальне повышает штраф за повторную работу: следующая работа над предметом стоит вдвое дороже. Инструмент показывает, где вы упрётесь в 40 уровней.</p>
+    <figure class="tool-cover"><img src="assets/covers/anvil.webp" alt="Обложка инструмента «Порядок зачарований»" width="800" height="420"></figure>
+    <p class="tool-back"><a href="tools.html">← Все инструменты</a></p>
+  </div>
+
+  <section class="tool-block" style="border-top:0;padding-top:8px">
+    <div class="wrap">
+      <div class="tool-panel">
+      
+        <div class="ctl ctl-3">
+          <label class="fld"><span>Книг с зачарованиями</span><input type="number" id="anBooks" value="4" min="1" max="10" step="1"></label>
+          <label class="fld"><span>Стоимость одной книги</span><input type="number" id="anCost" value="1" min="1" max="39" step="1"></label>
+          <label class="fld"><span>Порядок</span><select id="anMode"><option value="one">по одной на предмет</option><option value="tree">парами, потом на предмет</option></select></label>
+        </div>
+        <div class="stat-row" id="anStats"></div>
+        <div class="tool-table" id="anTable"></div>
+        <p class="warn-line" id="anWarn" hidden></p>
+        <p class="mini-note" style="margin-top:10px">Считается только штраф за повторную работу; стоимость самих зачарований зависит от редкости и уровня книг и добавляется сверху. В творческом режиме штраф не растёт.</p>
+      
+      </div>
+      <nav class="tool-pager" aria-label="Другие инструменты">
+      <a href="tools-chunks.html">← Координаты и чанки</a>
+      <a href="tools-xp.html">Калькулятор опыта →</a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Настроение</h4>
+        <p>Фан-проект Minecraft-сервера. Не связан с Mojang Studios и Microsoft.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <a href="plans.html">Тарифы</a>
+        <a href="coins.html">Монеты</a>
+        <a href="tools.html">Инструменты</a>
+        <a href="rules.html">Правила</a>
+        <a href="pavilions.html">Павильоны</a>
+        <a href="account.html">Аккаунт</a>
+      </div>
+      <div>
+        <h4>Поддержка</h4>
+        <p>Вопросы по оплате, тарифам и доступу — в личном чате с администрацией. Ответ приходит в тот же раздел.</p>
+        <p>Почта: <a href="mailto:nastroy.mine.ticket@yandex.ru">nastroy.mine.ticket@yandex.ru</a></p>
+      </div>
+    </div>
+    <div class="foot-docs">
+      <a class="btn btn-ghost btn-sm" href="terms.html">Пользовательское соглашение</a>
+      <a class="btn btn-ghost btn-sm" href="privacy.html">Политика конфиденциальности</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 «Настроение» · by KOT</span>
+      <span>Paper 1.21.11 · Java 21 · PBKDF2</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/avatar.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/banner-letters.js"></script>
+<script src="assets/banner.js?v=2"></script>
+<script src="assets/voxel.js"></script>
+<script src="assets/tools.js"></script>
+</body>
+</html>

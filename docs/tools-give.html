@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161718">
+<title>Генератор команд — инструменты «Настроение»</title>
+<meta name="description" content="Соберите предмет и получите готовую команду /give: название цветом, описание, зачарования, неразрушимость и цвет кожи для брони. Синтаксис — для Java 1.21.5 и новее.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/tools.css?v=8">
+</head>
+<body data-page="tools">
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Настроение</a>
+        <nav class="nav" aria-label="Разделы">
+      <a href="plans.html">Тарифы</a>
+      <a href="coins.html">Монеты</a>
+      <a href="tools.html" aria-current="page">Инструменты</a>
+      <a href="rules.html">Правила</a>
+      <a href="support.html">Поддержка</a>
+      <a href="account.html">Аккаунт</a>
+    </nav>
+    <div class="head-act" id="headerSlot">
+      <a class="btn btn-sm" href="account.html">Войти</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap page-head tool-page-head">
+    <p class="kicker">Инструмент 15 из 15 · Minecraft 1.21.11</p>
+    <h1>Генератор команд</h1>
+    <p class="lead">Соберите предмет и получите готовую команду /give: название цветом, описание, зачарования, неразрушимость и цвет кожи для брони. Синтаксис — для Java 1.21.5 и новее.</p>
+    <figure class="tool-cover"><img src="assets/covers/give.webp" alt="Обложка инструмента «Генератор команд»" width="800" height="420"></figure>
+    <p class="tool-back"><a href="tools.html">← Все инструменты</a></p>
+  </div>
+
+  <section class="tool-block" style="border-top:0;padding-top:8px">
+    <div class="wrap">
+      <div class="tool-panel">
+      
+        <div class="ctl ctl-2">
+          <div>
+            <div class="ctl ctl-3">
+              <label class="fld"><span>Предмет</span><input id="gvItem" list="gvItems" value="diamond_sword" spellcheck="false"><datalist id="gvItems"></datalist></label>
+              <label class="fld"><span>Количество</span><input type="number" id="gvCount" value="1" min="1" max="64" step="1"></label>
+              <label class="fld"><span>Кому</span><input id="gvTarget" value="@p" spellcheck="false"></label>
+            </div>
+            <div class="ctl ctl-2" style="margin-top:14px">
+              <label class="fld"><span>Название</span><input id="gvName" value="Экскалибур" maxlength="60"></label>
+              <label class="fld"><span>Цвет названия</span><select id="gvColor"></select></label>
+            </div>
+            <label class="fld" style="margin-top:14px"><span>Описание построчно</span><textarea id="gvLore" rows="2" spellcheck="false">Заточено у наковальни
+Не ломается</textarea></label>
+            <label class="fld" style="margin-top:14px"><span>Зачарования: id:уровень через запятую</span><textarea id="gvEnch" rows="2" spellcheck="false">sharpness:5, unbreaking:3, mending:1</textarea></label>
+            <div class="ctl ctl-2" style="margin-top:14px">
+              <label class="fld"><span>Цвет кожи (только для брони)</span><input id="gvLeather" value="#8b4513" spellcheck="false"></label>
+              <label class="fld" style="align-content:end"><span>&nbsp;</span>
+                <label style="display:flex;align-items:center;gap:8px;height:44px"><input type="checkbox" id="gvUnbreak" style="width:16px;height:16px;padding:0"> неразрушимый</label>
+              </label>
+            </div>
+          </div>
+          <div>
+            <div class="outs" id="gvOut"></div>
+            <div class="chip-row" id="gvEnchChips"></div>
+            <div class="tool-table" id="gvTable" style="margin-top:14px"></div>
+            <p class="mini-note" style="margin-top:10px">Название и описание показываются только в подсказке предмета. Зачарования выше ванильных ограничений (например, sharpness:10) работают, но выглядеть будут непривычно.</p>
+          </div>
+        </div>
+      
+      </div>
+      <nav class="tool-pager" aria-label="Другие инструменты">
+      <a href="tools-schematic.html">← Просмотр схематик</a>
+      <a href="tools.html">Все инструменты →</a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Настроение</h4>
+        <p>Фан-проект Minecraft-сервера. Не связан с Mojang Studios и Microsoft.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <a href="plans.html">Тарифы</a>
+        <a href="coins.html">Монеты</a>
+        <a href="tools.html">Инструменты</a>
+        <a href="rules.html">Правила</a>
+        <a href="pavilions.html">Павильоны</a>
+        <a href="account.html">Аккаунт</a>
+      </div>
+      <div>
+        <h4>Поддержка</h4>
+        <p>Вопросы по оплате, тарифам и доступу — в личном чате с администрацией. Ответ приходит в тот же раздел.</p>
+        <p>Почта: <a href="mailto:nastroy.mine.ticket@yandex.ru">nastroy.mine.ticket@yandex.ru</a></p>
+      </div>
+    </div>
+    <div class="foot-docs">
+      <a class="btn btn-ghost btn-sm" href="terms.html">Пользовательское соглашение</a>
+      <a class="btn btn-ghost btn-sm" href="privacy.html">Политика конфиденциальности</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 «Настроение» · by KOT</span>
+      <span>Paper 1.21.11 · Java 21 · PBKDF2</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/avatar.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/banner-letters.js"></script>
+<script src="assets/banner.js?v=2"></script>
+<script src="assets/voxel.js"></script>
+<script src="assets/tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161718">
+<title>Калькулятор опыта — инструменты «Настроение»</title>
+<meta name="description" content="Сколько очков опыта нужно, чтобы подняться с одного уровня на другой, и сколько это пузырьков опыта. Формулы те же, что в игре: до 16-го уровня, с 17-го по 31-й и с 32-го.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/tools.css?v=8">
+</head>
+<body data-page="tools">
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Настроение</a>
+        <nav class="nav" aria-label="Разделы">
+      <a href="plans.html">Тарифы</a>
+      <a href="coins.html">Монеты</a>
+      <a href="tools.html" aria-current="page">Инструменты</a>
+      <a href="rules.html">Правила</a>
+      <a href="support.html">Поддержка</a>
+      <a href="account.html">Аккаунт</a>
+    </nav>
+    <div class="head-act" id="headerSlot">
+      <a class="btn btn-sm" href="account.html">Войти</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap page-head tool-page-head">
+    <p class="kicker">Инструмент 08 из 15 · Minecraft 1.21.11</p>
+    <h1>Калькулятор опыта</h1>
+    <p class="lead">Сколько очков опыта нужно, чтобы подняться с одного уровня на другой, и сколько это пузырьков опыта. Формулы те же, что в игре: до 16-го уровня, с 17-го по 31-й и с 32-го.</p>
+    <figure class="tool-cover"><img src="assets/covers/xp.webp" alt="Обложка инструмента «Калькулятор опыта»" width="800" height="420"></figure>
+    <p class="tool-back"><a href="tools.html">← Все инструменты</a></p>
+  </div>
+
+  <section class="tool-block" style="border-top:0;padding-top:8px">
+    <div class="wrap">
+      <div class="tool-panel">
+      
+        <div class="ctl ctl-3">
+          <label class="fld"><span>Текущий уровень</span><input type="number" id="xpFrom" value="0" min="0" max="21862" step="1"></label>
+          <label class="fld"><span>Нужный уровень</span><input type="number" id="xpTo" value="30" min="0" max="21862" step="1"></label>
+          <label class="fld"><span>Способ</span><select id="xpMode"><option value="table">таблица уровней</option><option value="orbs">пузырьки опыта</option></select></label>
+        </div>
+        <div class="stat-row" id="xpOut"></div>
+        <div class="tool-table" id="xpTable"></div>
+        <p class="mini-note" style="margin-top:10px">Очки опыта и уровни — разные вещи: смерть отнимает уровни, а не очки. Пузырёк опыта даёт от 3 до 11 очков, поэтому количество пузырьков — оценка, а не точное число.</p>
+      
+      </div>
+      <nav class="tool-pager" aria-label="Другие инструменты">
+      <a href="tools-anvil.html">← Порядок зачарований</a>
+      <a href="tools-stronghold.html">Поиск крепости →</a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Настроение</h4>
+        <p>Фан-проект Minecraft-сервера. Не связан с Mojang Studios и Microsoft.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <a href="plans.html">Тарифы</a>
+        <a href="coins.html">Монеты</a>
+        <a href="tools.html">Инструменты</a>
+        <a href="rules.html">Правила</a>
+        <a href="pavilions.html">Павильоны</a>
+        <a href="account.html">Аккаунт</a>
+      </div>
+      <div>
+        <h4>Поддержка</h4>
+        <p>Вопросы по оплате, тарифам и доступу — в личном чате с администрацией. Ответ приходит в тот же раздел.</p>
+        <p>Почта: <a href="mailto:nastroy.mine.ticket@yandex.ru">nastroy.mine.ticket@yandex.ru</a></p>
+      </div>
+    </div>
+    <div class="foot-docs">
+      <a class="btn btn-ghost btn-sm" href="terms.html">Пользовательское соглашение</a>
+      <a class="btn btn-ghost btn-sm" href="privacy.html">Политика конфиденциальности</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 «Настроение» · by KOT</span>
+      <span>Paper 1.21.11 · Java 21 · PBKDF2</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/avatar.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/banner-letters.js"></script>
+<script src="assets/banner.js?v=2"></script>
+<script src="assets/voxel.js"></script>
+<script src="assets/tools.js"></script>
+</body>
+</html>
